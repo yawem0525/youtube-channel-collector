@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube 頻道影片蒐集</title>
+<meta name="description" content="蒐集 YouTube 頻道公開長影片並輸出 CSV">
+<meta name="theme-color" content="#c81e1e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <h1>▶ YouTube 頻道影片蒐集</h1>
+  <p class="sub">蒐集頻道公開長影片（不含直播；Shorts 以片長判定排除），輸出 CSV：
+  <code>video_id,title,publish_date,duration_sec,views,likes,comments,url</code></p>
+
+  <label>頻道（@handle、網址或頻道 ID）
+    <input id="channel" placeholder="@helloiamhook" autocomplete="off">
+  </label>
+  <label>YouTube Data API 金鑰
+    <input id="apikey" type="password" placeholder="AIza..." autocomplete="off">
+  </label>
+  <p class="hint">GitHub Pages 是靜態網站、沒有後端，所以瀏覽器版需要你自己的
+  YouTube Data API v3 金鑰（免費額度）。金鑰只存在你的瀏覽器 localStorage，不會上傳到任何伺服器。
+  取得方式：Google Cloud Console → 啟用 YouTube Data API v3 → 建立 API 金鑰，
+  並建議把金鑰限制為只能從你的 GitHub Pages 網域使用。</p>
+
+  <div class="row">
+    <label class="check"><input id="excludeShorts" type="checkbox" checked>
+      排除 Shorts（片長 ≤ 3 分鐘判定）</label>
+    <label class="limit">只抓最新
+      <input id="limit" type="number" min="1" placeholder="全部"> 支</label>
+  </div>
+
+  <div class="row">
+    <button id="run">開始蒐集</button>
+    <button id="download" disabled>下載 CSV</button>
+    <button id="install" hidden>安裝 App</button>
+  </div>
+
+  <progress id="bar" value="0" max="100" hidden></progress>
+  <p id="status" role="status"></p>
+  <div id="tableWrap"></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
